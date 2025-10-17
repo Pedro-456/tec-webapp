@@ -1,0 +1,28 @@
+services:
+  web:
+    image: php:8.2-apache
+    container_name: servidor_web
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "80:80"
+
+  db:
+    image: mysql:8.0
+    container_name: banco_dados
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: teste
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: senha
+    ports:
+      - "3306:3306"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8080:80"
